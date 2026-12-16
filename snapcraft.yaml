@@ -1,6 +1,6 @@
 name: whatsapp-desktop-linux
 base: core24
-version: '1.2.0'  # Update version
+version: '1.2.1'  # Update version
 summary: Unofficial WhatsApp Desktop Client For Linux
 description: |
   A simple and efficient desktop client for WhatsApp, using Electron to provide a seamless experience on Linux.

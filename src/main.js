@@ -6,7 +6,7 @@
  *
  * @author Waseem Akram (@evildevill)
  * @license MIT
- * @version 1.2.0
+ * @version 1.2.1
  * @repository https://github.com/evildevill/whatsapp-desktop-linux
  *
  * For educational purposes only.
@@ -14,7 +14,7 @@
  */
 
 import fs from 'fs';
-import { app, BrowserWindow, shell, screen } from 'electron';
+import { app, BrowserWindow, shell, screen, dialog } from 'electron';
 import path from 'path';
 import { config } from './config/index.js';
 import { fileURLToPath } from 'url';
@@ -154,6 +154,23 @@ const createWindow = () => {
     mainWindow.loadURL(WHATSAPP_WEB_URL, { userAgent: config.userAgent });
     mainWindow.webContents.setWindowOpenHandler(handleNewWindow);
     mainWindow.on('close', () => saveWindowState(mainWindow));
+
+    // WhatsApp Web may register a `beforeunload` handler. In Electron that silently
+    // cancels window.close(), so the close button appears to do nothing.
+    // Ask the user instead, and close if they confirm.
+    mainWindow.webContents.on('will-prevent-unload', (event) => {
+        const choice = dialog.showMessageBoxSync(mainWindow, {
+            type: 'question',
+            buttons: ['Close', 'Cancel'],
+            defaultId: 0,
+            cancelId: 1,
+            message: 'Close WhatsApp?',
+            detail: 'WhatsApp Web reported unfinished activity (e.g. an upload in progress).'
+        });
+        if (choice === 0) {
+            event.preventDefault(); // ignore beforeunload and let the window close
+        }
+    });
 };
 
 // Handle single instance lock

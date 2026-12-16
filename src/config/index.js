@@ -22,7 +22,7 @@ const config = {
      */
     app: {
         name: 'WhatsApp Desktop Client',
-        version: '1.2.0',
+        version: '1.2.1',
         author: 'Waseem Akram',
         repository: 'https://github.com/evildevill/whatsapp-desktop-linux'
     },
